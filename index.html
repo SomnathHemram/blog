@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Blog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --text-color: #1f2937;
+            --light-text: #6b7280;
+            --bg-color: #f9fafb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .post-card {
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .tag {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .read-more-btn {
+            background-color: var(--primary-color);
+            transition: background-color 0.3s;
+        }
+
+        .read-more-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Animation for page transitions */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .content-wrapper {
+            animation: fadeIn 0.5s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-blue-600">BlogSite</a>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="#" class="text-gray-700 hover:text-blue-600">Home</a>
+                <a href="#about" class="text-gray-700 hover:text-blue-600">About</a>
+                <a href="#blog" class="text-gray-700 hover:text-blue-600">Blog</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a>
+            </div>
+            
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden fixed inset-0 bg-white z-50 p-6">
+            <div class="flex justify-between mb-8">
+                <a href="#" class="text-2xl font-bold text-blue-600">BlogSite</a>
+                <button id="close-mobile-menu" class="text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-4">
+                <a href="#" class="text-lg text-gray-700 hover:text-blue-600">Home</a>
+                <a href="#about" class="text-lg text-gray-700 hover:text-blue-600">About</a>
+                <a href="#blog" class="text-lg text-gray-700 hover:text-blue-600">Blog</a>
+                <a href="#contact" class="text-lg text-gray-700 hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper">
+        <!-- Homepage Content -->
+        <div id="home-page">
+            <header class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-20">
+                <div class="max-w-6xl mx-auto px-6 text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to BlogSite</h1>
+                    <p class="text-xl mb-8 max-w-2xl mx-auto">Discover insightful articles on technology, design, and creativity</p>
+                    <a href="#blog" class="inline-block bg-white text-blue-600 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">Explore Posts</a>
+                </div>
+            </header>
+
+            <!-- Featured Posts -->
+            <section id="blog" class="py-16 px-6">
+                <div class="max-w-6xl mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-12">Latest Blog Posts</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Post 1 -->
+                        <article class="post-card rounded-lg overflow-hidden shadow-md">
+                            <img src="https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=" alt="Modern workspace with laptop, notebook and coffee mug on wooden desk" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <span class="tag text-xs px-2 py-1 rounded-full inline-block mb-3">Technology</span>
+                                <h3 class="text-xl font-bold mb-3">The Future of Web Development</h3>
+                                <p class="text-gray-600 mb-4">Exploring emerging technologies that will shape how we build websites in the coming years.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-500">June 15, 2023</span>
+                                    <button onclick="showPostDetail('post1')" class="read-more-btn text-white px-4 py-2 rounded-lg text-sm">Read More</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 2 -->
+                        <article class="post-card rounded-lg overflow-hidden shadow-md">
+                            <img src="https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=" alt="Colorful UI design mockups displayed on multiple screens in a design studio" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <span class="tag text-xs px-2 py-1 rounded-full inline-block mb-3">Design</span>
+                                <h3 class="text-xl font-bold mb-3">UI Design Trends 2023</h3>
+                                <p class="text-gray-600 mb-4">Discover the most impactful design trends that will dominate user interfaces this year.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-500">June 10, 2023</span>
+                                    <button onclick="showPostDetail('post2')" class="read-more-btn text-white px-4 py-2 rounded-lg text-sm">Read More</button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Post 3 -->
+                        <article class="post-card rounded-lg overflow-hidden shadow-md">
+                            <img src="https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=" alt="Person coding on laptop with multiple monitors showing code editors in dark mode" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <span class="tag text-xs px-2 py-1 rounded-full inline-block mb-3">Programming</span>
+                                <h3 class="text-xl font-bold mb-3">JavaScript Best Practices</h3>
+                                <p class="text-gray-600 mb-4">Essential patterns and techniques every JavaScript developer should know and use.</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm text-gray-500">June 5, 2023</span>
+                                    <button onclick="showPostDetail('post3')" class="read-more-btn text-white px-4 py-2 rounded-lg text-sm">Read More</button>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="py-16 px-6 bg-blue-50">
+                <div class="max-w-6xl mx-auto">
+                    <div class="flex flex-col md:flex-row items-center gap-12">
+                        <div class="md:w-1/2">
+                            <img src="https://tse1.explicit.bing.net/th/id/OIP.UzB4T_ijdAKtdHCD-hGXagHaJQ?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Modern office space with team collaborating around a laptop" class="rounded-lg shadow-lg w-full">
+                        </div>
+                        <div class="md:w-1/2">
+                            <h2 class="text-3xl font-bold mb-6">About Our Blog</h2>
+                            <p class="text-gray-600 mb-4">Welcome to BlogSite, your go-to resource for insightful articles on technology, design, and programming.</p>
+                            <p class="text-gray-600 mb-4">Our team of expert writers and industry professionals share their knowledge and experience to help you stay updated with the latest trends and best practices.</p>
+                            <p class="text-gray-600">Whether you're a beginner looking to learn new skills or an experienced professional seeking advanced techniques, we've got content that will inspire and educate you.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter -->
+            <section class="py-16 px-6 bg-gradient-to-r from-blue-500 to-indigo-600 text-white">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-3xl font-bold mb-4">Subscribe to Our Newsletter</h2>
+                    <p class="mb-8">Get the latest articles and resources delivered straight to your inbox</p>
+                    <form class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <input type="email" placeholder="Your email address" class="px-4 py-3 rounded-lg text-gray-800 w-full sm:w-64">
+                        <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-lg font-medium transition">Subscribe</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- Blog Post Detail Page (hidden by default) -->
+        <div id="post-detail-page" class="hidden">
+            <div class="max-w-4xl mx-auto px-6 py-16">
+                <button onclick="hidePostDetail()" class="flex items-center text-blue-600 mb-8 hover:text-blue-800 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                    </svg>
+                    Back to Blog
+                </button>
+
+                <article>
+                    <div id="post-detail-content"></div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-12 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">BlogSite</h3>
+                    <p class="text-gray-300">Sharing knowledge, empowering developers and designers since 2023.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Home</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition">About</a></li>
+                        <li><a href="#blog" class="text-gray-300 hover:text-white transition">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Categories</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Technology</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Design</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">Programming</a></li>
+                    </ul>
+                </div>
+                
+                <div id="contact">
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <address class="not-italic text-gray-300 space-y-2">
+                        <p>123 Blog Street<br>Gujarat IND 396445</p>
+                        <p>info@blogsite.com</p>
+                        <p>(000) 000-0000</p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2023 BlogSite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenu = document.getElementById('close-mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Blog post data
+        const blogPosts = {
+            post1: {
+                title: "The Future of Web Development",
+                category: "Technology",
+                date: "June 15, 2023",
+                author: "Sarah Johnson",
+                image: "https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=",
+                alt: "Futuristic holographic UI interface floating above a desk with glowing blue elements",
+                content: `
+                    <div class="mb-8">
+                        <img src="https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=" alt="Futuristic holographic UI interface floating above a desk with glowing blue elements" class="w-full h-auto rounded-lg mb-6">
+                    </div>
+                    
+                    <h1 class="text-3xl font-bold mb-6">The Future of Web Development</h1>
+                    
+                    <div class="flex items-center mb-8">
+                        <div class="w-10 h-10 rounded-full bg-gray-300 mr-4 overflow-hidden">
+                            <img src="https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=" alt="Sarah Johnson portrait" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-medium">Sarah Johnson</p>
+                            <p class="text-gray-500 text-sm">Web Developer & Tech Writer</p>
+                        </div>
+                        <div class="ml-auto text-gray-500">June 15, 2023</div>
+                    </div>
+                    
+                    <div class="bg-blue-100 p-4 rounded-lg mb-8">
+                        <h3 class="font-bold text-blue-700 mb-2">Quick Summary</h3>
+                        <p class="text-blue-700">The web development landscape is evolving rapidly with new technologies like WebAssembly, AI-powered development tools, and progressive web apps leading the charge.</p>
+                    </div>
+                    
+                    <div class="prose max-w-none">
+                        <p class="mb-4">In the past decade, web development has undergone significant transformations. From static HTML pages to dynamic JavaScript applications, the capabilities of the web platform have expanded tremendously.</p>
+                        
+                        <h2 class="text-2xl font-bold mt-8 mb-4">1. WebAssembly: Bringing Native Performance to the Web</h2>
+                        <p class="mb-4">WebAssembly (Wasm) is revolutionizing how we think about performance on the web. By allowing code written in languages like C++ and Rust to run in the browser at near-native speeds, Wasm opens up possibilities that were previously impossible.</p>
+                        
+                        <h3 class="text-xl font-bold mt-6 mb-3">Key Benefits:</h3>
+                        <ul class="list-disc pl-5 mb-4 space-y-2">
+                            <li>Performance-critical applications can now run in the browser</li>
+                            <li>Existing codebases can be ported to the web</li>
+                            <li>Enables new categories of web applications (games, CAD tools, etc.)</li>
+                        </ul>
+                        
+                        <h2 class="text-2xl font-bold mt-8 mb-4">2. AI-Powered Development Tools</h2>
+                        <p class="mb-4">Artificial Intelligence is beginning to play a significant role in web development workflows. Tools like GitHub's Copilot can suggest code completions, generate boilerplate code, and even help debug issues.</p>
+                        
+                        <h3 class="text-xl font-bold mt-6 mb-3">Emerging AI Tools:</h3>
+                        <ul class="list-disc pl-5 mb-4 space-y-2">
+                            <li>Code completion and suggestion engines</li>
+                            <li>Automated accessibility testing</li>
+                            <li>Performance optimization recommendations</li>
+                            <li>Design to code conversion tools</li>
+                        </ul>
+                        
+                        <h2 class="text-2xl font-bold mt-8 mb-4">3. The Rise of Progressive Web Apps (PWAs)</h2>
+                        <p class="mb-4">PWAs continue to blur the line between web and native applications. With features like offline functionality, push notifications, and home screen installation, PWAs offer a compelling alternative to traditional mobile apps.</p>
+                        
+                        <div class="border-t-2 border-gray-200 pt-6 mt-8">
+                            <p class="text-gray-500">What technologies are you most excited about in web development? Share your thoughts in the comments!</p>
+                        </div>
+                    </div>
+                `
+            },
+            post2: {
+                title: "UI Design Trends 2023",
+                category: "Design",
+                date: "June 10, 2023",
+                author: "Michael Chen",
+                image: "https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=",
+                alt: "Modern UI dashboard with minimalist design showing graphs and widgets",
+                content: `
+                    <div class="mb-8">
+                        <img src="https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=" alt="Modern UI dashboard with minimalist design showing graphs and widgets" class="w-full h-auto rounded-lg mb-6">
+                    </div>
+                    
+                    <h1 class="text-3xl font-bold mb-6">UI Design Trends 2023</h1>
+                    
+                    <div class="flex items-center mb-8">
+                        <div class="w-10 h-10 rounded-full bg-gray-300 mr-4 overflow-hidden">
+                            <img src="https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=" alt="Michael Chen portrait" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-medium">Michael Chen</p>
+                            <p class="text-gray-500 text-sm">Lead UI Designer</p>
+                        </div>
+                        <div class="ml-auto text-gray-500">June 10, 2023</div>
+                    </div>
+                    
+                    <div class="bg-yellow-100 p-4 rounded-lg mb-8">
+                        <h3 class="font-bold text-yellow-700 mb-2">Quick Summary</h3>
+                        <p class="text-yellow-700">2023 brings a mix of nostalgia and innovation to UI design, with trends like neuromorphic design, vibrant color schemes, and fluid animations gaining popularity.</p>
+                    </div>
+                    
+                    <div class="prose max-w-none">
+                        <p class="mb-4">As we settle into 2023, several UI design trends are emerging that combine aesthetic appeal with functional improvements. These trends reflect evolving user expectations and technological capabilities.</p>
+                        
+                        <h2 class="text-2xl font-bold mt-8 mb-4">1. Neuromorphic Design</h2>
+                        <p class="mb-4">Building on skeuomorphism and flat design, neuromorphic interfaces mimic real-world physics in subtle but effective ways. Soft shadows, gentle gradients, and depth effects create interfaces that feel tangible.</p>
+                        
+                        <h3 class="text-xl font-bold mt-6 mb-3">Implementation Tips:</h3>
+                        <ul class="list-disc pl-5 mb-4 space-y-2">
+                            <li>Use subtle shadows and highlights to create depth</li>
+                            <li>Implement micro-interactions that respond naturally</li>
+                            <li>Avoid overdoing effects that could compromise accessibility</li>
+                        </ul>
+                        
+                        <h2 class="text-2xl font-bold mt-8 mb-4">2. Bold, Vibrant Colors</h2>
+                        <p class="mb-4">Designers are moving away from muted tones in favor of bold, saturated colors. These vibrant palettes create energetic interfaces that stand out while conveying brand personality.</p>
+                        
+                        <h3 class="text-xl font-bold mt-6 mb-3">Color Combinations to Try:</h3>
+                        <ul class="list-disc pl-5 mb-4 space-y-2">
+                            <li>Electric blues paired with neon accents</li>
+                            <li>Deep purples contrasted with bright yellows</li>
+                            <li>Rich greens layered with warm oranges</li>
+                        </ul>
+                        
+                        <h2 class="text-2xl font-bold mt-8 mb-4">3. Fluid Animations</h2>
+                        <p class="mb-4">Micro-interactions are becoming more sophisticated, with animations that flow smoothly between states. These transitions provide visual continuity and enhance usability.</p>
+                        
+                        <div class="border-t-2 border-gray-200 pt-6 mt-8">
+                            <p class="text-gray-500">Which of these trends are you incorporating into your projects? Let us know in the comments below!</p>
+                        </div>
+                    </div>
+                `
+            },
+            post3: {
+                title: "JavaScript Best Practices",
+                category: "Programming",
+                date: "June 5, 2023",
+                author: "David Rodriguez",
+                image: "https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=",
+                alt: "JavaScript code shown on a dark-themed IDE with syntax highlighting",
+                content: `
+                    <div class="mb-8">
+                        <img src="https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=" alt="JavaScript code shown on a dark-themed IDE with syntax highlighting" class="w-full h-auto rounded-lg mb-6">
+                    </div>
+                    
+                    <h1 class="text-3xl font-bold mb-6">JavaScript Best Practices</h1>
+                    
+                    <div class="flex items-center mb-8">
+                        <div class="w-10 h-10 rounded-full bg-gray-300 mr-4 overflow-hidden">
+                            <img src="https://media.istockphoto.com/id/1877336255/vector/abstract-blue-and-red-gradient-rounded-square-shape-on-dark-background-design-for-landing.jpg?s=612x612&w=0&k=20&c=KvYSua0vtMcLI_63rrsP2gIjcVyUFRZwDEuDLUxkT74=" alt="David Rodriguez portrait" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-medium">David Rodriguez</p>
+                            <p class="text-gray-500 text-sm">Senior JavaScript Developer</p>
+                        </div>
+                        <div class="ml-auto text-gray-500">June 5, 2023</div>
+                    </div>
+                    
+                    <div class="bg-purple-100 p-4 rounded-lg mb-8">
+                        <h3 class="font-bold text-purple-700 mb-2">Quick Summary</h3>
+                        <p class="text-purple-700">Modern JavaScript development requires adherence to best practices for maintainability, performance, and team collaboration. Here are the key patterns every developer should know.</p>
+                    </div>
+                    
+                    <div class="prose max-w-none">
+                        <p class="mb-4">As JavaScript continues to evolve, so do the best practices for writing clean, maintainable code. Whether you're working on a small project or a large-scale application, following these guidelines will improve your code quality.</p>
+                        
+                        <h2 class="text-2xl font-bold mt-8 mb-4">1. Modular Code Organization</h2>
+                        <p class="mb-4">Modern JavaScript projects benefit tremendously from modular architecture. Breaking code into small, focused modules improves testability and makes maintenance easier.</p>
+                        
+                        <h3 class="text-xl font-bold mt-6 mb-3">Modularity Principles:</h3>
+                        <ul class="list-disc pl-5 mb-4 space-y-2">
+                            <li>Single Responsibility Principle for functions and modules</li>
+                            <li>Feature-based folder structure</li>
+                            <li>Proper separation of concerns</li>
+                            <li>Minimal dependencies between modules</li>
+                        </ul>
+                        
+                        <h2 class="text-2xl font-bold mt-8 mb-4">2. Consistent Code Style</h2>
+                        <p class="mb-4">Adopting and enforcing a consistent code style across your team prevents many common issues and makes collaboration smoother.</p>
+                        
+                        <h3 class="text-xl font-bold mt-6 mb-3">Essential Tools:</h3>
+                        <ul class="list-disc pl-5 mb-4 space-y-2">
+                            <li>ESLint for JavaScript linting</li>
+                            <li>Prettier for automatic formatting</li>
+                            <li>EditorConfig for editor settings</li>
+                            <li>Style guides (Airbnb, Google, etc.)</li>
+                        </ul>
+                        
+                        <h2 class="text-2xl font-bold mt-8 mb-4">3. Effective Error Handling</h2>
+                        <p class="mb-4">Robust error handling is crucial for production applications. Proper error management improves debugging and enhances user experience.</p>
+                        
+                        <div class="border-t-2 border-gray-200 pt-6 mt-8">
+                            <p class="text-gray-500">What JavaScript best practices do you find most valuable? Share your experiences in the comments!</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Show blog post detail
+        function showPostDetail(postId) {
+            const post = blogPosts[postId];
+            if (!post) return;
+            
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('post-detail-page').classList.remove('hidden');
+            
+            const postDetailContent = document.getElementById('post-detail-content');
+            postDetailContent.innerHTML = post.content;
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Hide blog post detail
+        function hidePostDetail() {
+            document.getElementById('home-page').classList.remove('hidden');
+            document.getElementById('post-detail-page').classList.add('hidden');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
